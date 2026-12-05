@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Index only the public production origin; previews keep their noindex defaults.
+[context.production.environment]
+  NEXT_PUBLIC_SITE_URL = "https://tomimasasakan.com"

@@ -53,6 +53,13 @@ function ContactFormHeading({ confirm = false }: { confirm?: boolean }) {
 export function ContactForm() {
   const [values, setValues] = useState(initialValues);
   const [stage, setStage] = useState<'input' | 'confirm' | 'success'>('input');
+  useEffect(() => {
+    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots || stage === 'input') return;
+    const original = robots.content;
+    robots.content = 'noindex, nofollow';
+    return () => { robots.content = original; };
+  }, [stage]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [botField, setBotField] = useState('');
