@@ -1,7 +1,6 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { SentenceText } from '@/components/sentence-text';
 import { Check, ChevronLeft, LoaderCircle, Mail } from 'lucide-react';
 import { siteConfig } from '@/app/site-config';
@@ -213,7 +212,7 @@ export function ContactForm() {
     <label className="ct-form-field"><span>お問い合わせ内容 <em>必須</em></span>
       <textarea name="お問い合わせ内容" value={values.message} onChange={(e) => update('message', e.target.value)} placeholder={"ご相談内容やご質問などをご入力ください。"} rows={7} required />
     </label>
-    <p className="ct-form-privacy" id="contact-consent" tabIndex={-1}>送信前に<Link href="/privacy" prefetch={false} onClick={openPrivacy}>プライバシーポリシー</Link><span className="copy-tail">をご確認ください。</span></p>
+    <p className="ct-form-privacy" id="contact-consent" tabIndex={-1}>送信前に<a href="/privacy" onClick={openPrivacy}>プライバシーポリシー</a><span className="copy-tail">をご確認ください。</span></p>
     <label className="ct-form-consent"><input type="checkbox" name="個人情報の取り扱いへの同意" value="同意する" required checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>個人情報の取り扱いに<span className="copy-tail">同意する</span></span> <em>必須</em></label>
     {error && <p className="ct-form-error" role="alert"><SentenceText text={error} /></p>}
     <button className="tm-button tm-button-outline ct-submit-button" type="submit" disabled={!consent}><Mail />確認画面へ進む<span aria-hidden="true">›</span></button>

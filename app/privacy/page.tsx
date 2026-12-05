@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SentenceText } from '@/components/sentence-text';
 import { productionSiteUrl, siteConfig } from '../site-config';
 
@@ -25,7 +24,7 @@ export default function PrivacyPage() {
         <section><h2>7. 本方針の改定</h2><p><SentenceText text={"法令やサービス内容の変更等に応じて、本方針を改定することがあります。改定後の内容は本ページに掲載した時点から適用します。"} /></p></section>
         <section><h2>8. お問い合わせ窓口</h2><p>事業者名：{siteConfig.businessName}<br />代表者：{siteConfig.representative}<br />所在地：{siteConfig.postalCode} {siteConfig.address}<br />電話番号：<a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a></p><p><SentenceText text={"個人情報の取り扱いに関するお問い合わせ、開示・訂正・削除等のお申し出、および苦情は、上記電話番号にて受け付けます。"} /></p></section>
         <p className="legal-date">制定日：2026年12月1日</p>
-        <div className="legal-return"><Link className="tm-button tm-button-outline" href="/contact#contact-consent" prefetch={false}>お問い合わせフォームに戻る</Link></div>
+        <div className="legal-return"><a className="tm-button tm-button-outline" href="/contact#contact-consent">お問い合わせフォームに戻る</a></div>
       </article>
     </main>
   );
