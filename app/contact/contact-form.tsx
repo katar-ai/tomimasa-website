@@ -1,6 +1,8 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { SentenceText } from '@/components/sentence-text';
 import { Check, ChevronLeft, LoaderCircle, Mail } from 'lucide-react';
 import { siteConfig } from '@/app/site-config';
 import { phoneTimeOptions } from '@/app/form-options';
@@ -9,6 +11,7 @@ type ContactMethod = 'phone' | 'email';
 type FormValues = { name: string; contactMethod: ContactMethod; phone: string; email: string; area: string; timeSlot: string; message: string };
 
 const initialValues: FormValues = { name: '', contactMethod: 'phone', phone: '', email: '', area: '', timeSlot: '', message: '' };
+const contactDraftKey = 'tomimasa-contact-policy-draft';
 const labels: Record<keyof FormValues, string> = {
   name: 'お名前', contactMethod: 'ご連絡方法', phone: '電話番号', email: 'メールアドレス', area: '施工予定地域', timeSlot: 'ご希望の連絡時間帯', message: 'お問い合わせ内容',
 };
@@ -44,7 +47,7 @@ function ContactFormHeading({ confirm = false }: { confirm?: boolean }) {
     <p className="ct-kicker">CONTACT FORM</p>
     <h2>お問い合わせ<br />フォーム</h2>
     <span />
-    <p>{confirm ? '入力内容をご確認のうえ、送信してください。' : <>下記のフォームにご入力のうえ、<br />確認画面へお進みください。</>}</p>
+    <p>{confirm ? <SentenceText text="入力内容をご確認のうえ、送信してください。" /> : <SentenceText text="下記のフォームにご入力のうえ、確認画面へお進みください。" />}</p>
   </header>;
 }
 
@@ -55,6 +58,45 @@ export function ContactForm() {
   const [error, setError] = useState('');
   const [botField, setBotField] = useState('');
   const [consent, setConsent] = useState(false);
+  useEffect(() => {
+    // Only the explicit return URL consumes a draft, never the form being left.
+    if (window.location.hash !== '#contact-consent') return;
+    const frame = requestAnimationFrame(() => {
+      let restored = false;
+      try {
+        const raw = sessionStorage.getItem(contactDraftKey);
+        if (raw) {
+          const draft: unknown = JSON.parse(raw);
+          if (draft && typeof draft === 'object' &&
+            Object.keys(initialValues).every((key) => key in draft && typeof (draft as Record<string, unknown>)[key] === 'string') &&
+            ('contactMethod' in draft && (draft.contactMethod === 'phone' || draft.contactMethod === 'email'))) {
+            setValues(draft as FormValues);
+            setConsent(false);
+            restored = true;
+          }
+          sessionStorage.removeItem(contactDraftKey);
+        }
+      } catch { /* An unavailable draft leaves the form usable with empty fields. */ }
+      if (restored || window.location.hash === '#contact-consent') {
+        requestAnimationFrame(() => {
+          const target = document.getElementById('contact-consent');
+          target?.focus({ preventScroll: true });
+          target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const openPrivacy = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    try {
+      sessionStorage.setItem(contactDraftKey, JSON.stringify(values));
+      setConsent(false);
+    } catch {
+      // Stay on this page rather than risk losing the entered values.
+      event.preventDefault();
+      setError('入力内容を保持できないため、ページを移動できませんでした。ブラウザーの保存設定をご確認ください。');
+    }
+  };
   const update = (key: keyof FormValues, value: string) => setValues((current) => ({ ...current, [key]: value }));
   const changeContactMethod = (contactMethod: ContactMethod) => setValues((current) => ({
     ...current,
@@ -120,16 +162,16 @@ export function ContactForm() {
   };
 
   if (stage === 'success') return <><ContactFormHeading /><div className="ct-form-card ct-form-success" role="status">
-    <span><Check /></span><p className="ct-kicker">THANK YOU</p><h2>お問い合わせを受け付けました</h2>
-    <p>内容を確認のうえ、ご連絡いたします。</p><a className="tm-button tm-button-outline" href="/">ホームへ戻る</a>
+    <span><Check /></span><p className="ct-kicker">THANK YOU</p><h2><span className="copy-tail">お問い合わせを</span><span className="copy-tail">受け付けました</span></h2>
+    <p><SentenceText text={"内容を確認のうえ、ご連絡いたします。"} /></p><a className="tm-button tm-button-outline" href="/">ホームへ戻る</a>
   </div></>;
 
   if (stage === 'confirm') return <><ContactFormHeading confirm /><div className="ct-form-card ct-confirm-card">
-    <p className="ct-kicker">CONFIRM</p><h2>入力内容を<span className="copy-nowrap">ご確認ください</span></h2>
+    <p className="ct-kicker">CONFIRM</p><h2>入力内容を<span className="copy-tail">ご確認ください</span></h2>
     <dl className="ct-confirm-list">{confirmationKeys.map((key) => <div key={key}>
       <dt>{labels[key]}</dt><dd>{key === 'contactMethod' ? (values[key] === 'phone' ? '電話での連絡を希望する' : 'メールでの連絡を希望する') : values[key] || '—'}</dd>
     </div>)}</dl>
-    {error && <p className="ct-form-error" role="alert">{error}</p>}
+    {error && <p className="ct-form-error" role="alert"><SentenceText text={error} /></p>}
     <div className="ct-form-actions">
       <button className="tm-button tm-button-outline ct-back-button" type="button" onClick={() => setStage('input')}><ChevronLeft />修正する</button>
       <button className="tm-button tm-button-outline" type="button" onClick={submit} disabled={submitting}>{submitting ? <LoaderCircle className="ct-spin" /> : <Mail />}送信する<span aria-hidden="true">›</span></button>
@@ -159,8 +201,8 @@ export function ContactForm() {
         <option value="">選択してください</option>
         {phoneTimeOptions.map((time) => <option key={time} value={time}>{time}</option>)}
       </select>
-      <small className="ct-form-note">※ご希望の時間帯に添えない場合があります。</small>
-      <small className="ct-form-note">※「いつでも可」は、電話受付時間内で時間帯の指定がない場合です。</small>
+      <small className="ct-form-note"><SentenceText text="※ご希望の時間帯に添えない場合があります。" /></small>
+      <small className="ct-form-note"><SentenceText text="※「いつでも可」は、電話受付時間内で時間帯の指定がない場合です。" /></small>
     </label>}
     <label className="ct-form-field"><span>メールアドレス {!phoneRequired && <em>必須</em>} <small>（メールでの連絡を希望する場合）</small></span>
       <input name="email" type="email" value={values.email} onChange={(e) => update('email', e.target.value)} placeholder="例）taro@example.com" autoComplete="email" required={!phoneRequired} />
@@ -169,11 +211,11 @@ export function ContactForm() {
       <input name="施工予定地域" value={values.area} onChange={(e) => update('area', e.target.value)} placeholder="例）和歌山市、海南市 など" autoComplete="address-level2" required />
     </label>
     <label className="ct-form-field"><span>お問い合わせ内容 <em>必須</em></span>
-      <textarea name="お問い合わせ内容" value={values.message} onChange={(e) => update('message', e.target.value)} placeholder="ご相談内容やご質問などをご入力ください。" rows={7} required />
+      <textarea name="お問い合わせ内容" value={values.message} onChange={(e) => update('message', e.target.value)} placeholder={"ご相談内容やご質問などをご入力ください。"} rows={7} required />
     </label>
-    <p className="ct-form-privacy">送信前に<a href="/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>をご確認ください。</p>
-    <label className="ct-form-consent"><input type="checkbox" name="個人情報の取り扱いへの同意" value="同意する" required checked={consent} onChange={(event) => setConsent(event.target.checked)} />個人情報の取り扱いに同意する <em>必須</em></label>
-    {error && <p className="ct-form-error" role="alert">{error}</p>}
+    <p className="ct-form-privacy" id="contact-consent" tabIndex={-1}>送信前に<Link href="/privacy" prefetch={false} onClick={openPrivacy}>プライバシーポリシー</Link><span className="copy-tail">をご確認ください。</span></p>
+    <label className="ct-form-consent"><input type="checkbox" name="個人情報の取り扱いへの同意" value="同意する" required checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>個人情報の取り扱いに<span className="copy-tail">同意する</span></span> <em>必須</em></label>
+    {error && <p className="ct-form-error" role="alert"><SentenceText text={error} /></p>}
     <button className="tm-button tm-button-outline ct-submit-button" type="submit" disabled={!consent}><Mail />確認画面へ進む<span aria-hidden="true">›</span></button>
   </form></>;
 }

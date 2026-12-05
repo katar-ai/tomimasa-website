@@ -527,7 +527,7 @@ body{color:var(--tm-copy)}
 .df-works-heading{margin-top:52px}
 .ct-support-card h2{font-size:clamp(23px,2.2vw,29px);line-height:1.5}
 .tm-phone,.df-phone,.ct-phone-number{white-space:nowrap}
-.df-hero-nowrap{white-space:nowrap}
+.df-hero-nowrap{white-space:normal}
 .df-product-copy>p:not(.df-kicker):not(.df-logo-caption){margin:0;font-size:15px;line-height:1.9}
 .df-product-copy>p+ p{margin-top:14px!important}
 .df-product-tagline{margin:0 0 22px;display:flex;flex-direction:column;gap:3px;font-family:var(--serif);line-height:1.45}
@@ -550,7 +550,7 @@ body{color:var(--tm-copy)}
 }
 
 /* Preserve word groups only at the requested wrapping points. */
-.copy-nowrap{white-space:nowrap}
+.copy-nowrap{white-space:normal}
 
 .tm-button-outline{background:#fff;color:var(--tm-chocolate);border:1px solid var(--tm-chocolate);cursor:pointer}
 .tm-instagram-pending:disabled{color:#fff;background:#9b958e;cursor:default;transform:none;filter:none}.tm-coming-soon{font-size:12px;color:#685e55;white-space:nowrap;letter-spacing:.06em}.tm-coming-soon::before,.tm-coming-soon::after{content:'/';display:inline-block;margin:0 13px;color:var(--tm-accent)}.tm-coming-soon::before{transform:scaleX(-1)}
@@ -578,3 +578,131 @@ body{color:var(--tm-copy)}
   .df-comparison-heading h2{white-space:normal}
   .df-comparison-grid{grid-template-columns:minmax(0,1fr);gap:24px}
 }
+
+/* Text size, line height, and spacing / wrapping needed for enlarged text only. */
+.ct-form-layout{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+.ct-form-field input:not([type=radio]),.ct-form-field select{min-height:52px;line-height:1.7}
+.ct-form-field textarea{min-height:190px;line-height:1.8}
+.ct-form-consent{font-size:16px;line-height:1.8;min-height:48px;justify-content:flex-start}
+.ct-radio-field label{min-height:48px;width:100%}
+.ct-form-privacy{font-size:16px;line-height:1.8}
+.ct-form-note{font-size:16px!important;line-height:1.8}
+.ct-form-field em,.ct-form-consent em,.ct-form-field small{font-size:14px}
+.ct-form-card .tm-button{font-size:16px;min-height:52px}
+.ct-form-field>span,.ct-radio-field legend{font-size:16px;line-height:1.8}
+.legal-content p+p{margin-top:16px}
+.tm-footer-nav a,.tm-footer-info a{min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.ct-form-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ body{font-size:16px;line-height:1.8}
+ .mobile-menu nav a,.tm-button{font-size:16px;min-height:48px}
+ .mobile-menu nav{max-height:calc(100dvh - 90px);overflow-y:auto}
+ .tm-hero{height:auto;min-height:610px}.tm-hero-inner{padding-bottom:48px}
+ .tm-hero p{max-width:100%;font-size:16px;line-height:1.8}
+ .tm-service-card p,.tm-dotcon-inner>p:not(.tm-kicker),.tm-about-copy>p:not(.tm-kicker),.tm-contact-lead,.tm-contact-card p,.tm-instagram-row p{font-size:16px;line-height:1.8}
+ .tm-contact-card small,.tm-coming-soon{font-size:14px;line-height:1.8;white-space:normal}
+ .tm-contact-card h3{white-space:normal;overflow-wrap:anywhere}
+ .tm-service-card p{max-width:none}
+ .tm-contact-card .tm-button{min-width:0}
+ .tm-hero p br,.tm-about-copy>p br,.tm-contact-card p br,.tm-instagram-row p br{display:none}
+ .tm-footer-info,.tm-footer-brand p,.tm-footer-nav{font-size:14px;line-height:1.8}
+ .tm-footer-info dd,.tm-footer-info dt{min-width:0;overflow-wrap:anywhere}
+ .copy-nowrap,.df-hero-nowrap{white-space:normal}
+ .tm-hero h1,.tm-hero h2,.tm-about-copy h2{overflow-wrap:anywhere}
+ .ct-hero h1{white-space:normal}.ct-hero-detail,.ct-form-heading>p:last-child,.ct-example-grid p{font-size:16px;line-height:1.8}
+ .ct-hero-copy>span,.ct-kicker,.ct-section-heading>p{font-size:14px}
+ .ct-hero-detail br,.ct-form-heading>p:last-child br{display:none}
+ .ct-form-heading>p:last-child{font-size:16px}
+ .ct-form-card{min-width:0}.ct-form-field{min-width:0;margin-bottom:26px}
+ .ct-confirm-card h2,.ct-form-success h2{font-size:28px;line-height:1.5;overflow-wrap:anywhere}
+ .ct-confirm-list>div{grid-template-columns:minmax(0,1fr);gap:6px}
+ .ct-form-actions{grid-template-columns:minmax(0,1fr)}
+ .ct-form-consent{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px}
+ .ct-form-consent em{grid-column:2}
+ .ct-phone-number{white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+ .ct-example-grid article{height:auto}
+ .legal-hero h1{font-size:clamp(27px,7vw,34px);line-height:1.5}
+ .legal-hero p{font-size:14px}
+ .legal-content{font-size:16px;line-height:1.8}.legal-content h2{line-height:1.6}
+ .df-about-copy>p:not(.df-kicker),.df-product-copy>p:not(.df-kicker):not(.df-logo-caption),.df-feature-grid p,.df-dotcon-card-grid p,.df-contact-grid article p,.df-inline-heading>span{font-size:16px;line-height:1.8}
+ .df-heading p,.df-kicker,.df-inline-heading p,.df-logo-caption,.df-product-copy>.df-kicker{font-size:14px}
+ .df-inline-heading h2 small,.df-work-grid figcaption,.df-contact-grid small{font-size:14px;line-height:1.8}
+ .df-inline-heading h2,.df-plus-lead strong{white-space:normal}
+ .df-inline-heading>div{min-width:0;flex:auto}
+ .df-inline-heading h2 small{display:block;white-space:normal}
+ .df-feature-grid article{grid-template-rows:auto auto auto;height:auto}
+ .df-contact-grid article>div{min-width:0}.df-contact-grid article h3{white-space:normal}
+ .df-contact-grid .tm-button{min-width:0;white-space:normal}
+ .df-contact-message{line-height:1.8}.df-contact-message p,.df-contact-message strong{font-size:16px}
+ .df-product-copy,.df-about-copy{min-width:0}
+ .tm-button svg{flex-shrink:0}
+}
+@media(max-width:700px){
+ .tm-about-copy h2 br{display:none}
+ .tm-home,.df-page,main{overflow:visible}
+ .tm-shell,.df-shell{max-width:100%;min-width:0}
+ .tm-footer-inner>*{min-width:0}
+ .tm-footer-info>div{grid-template-columns:minmax(0,70px) minmax(0,1fr)}
+ .tm-contact-card .tm-phone,.df-phone{white-space:normal;overflow-wrap:anywhere}
+ .tm-button{overflow-wrap:anywhere;flex-wrap:wrap;max-width:100%}
+ .ct-support-grid{grid-template-columns:minmax(0,1fr)}
+ .ct-support-card,.ct-example-grid article,.ct-phone-number{min-width:0}
+ .ct-example-grid{grid-template-columns:minmax(0,1fr)}
+ .ct-example-grid article{display:flex;align-items:center;padding:20px;gap:16px}
+ .ct-example-grid p{min-width:0}
+ .ct-form-card .tm-button{padding-inline:12px}
+ .tm-hero-inner,.df-hero-inner,.ct-hero-copy{height:auto}
+}
+.copy-nowrap{white-space:normal}
+.ct-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-support-card{min-width:0}
+.df-heading-title{grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)}
+.df-heading-title h2{white-space:normal}
+@media(max-width:900px){.ct-support-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .df-hero-copy h1{font-size:clamp(28px,7.2vw,34px)}
+ .df-hero-nowrap{white-space:normal}
+ .df-contact-message br{display:none}
+}
+@media(max-width:700px){.df-hero-nowrap{white-space:normal}}
+
+/* Sentence breaks remain visible even where old mobile styles hide fixed breaks. */
+br.sentence-break{display:inline!important}
+
+/* Requested alignment and short semantic endings; colors and type sizes stay intact. */
+.copy-tail{white-space:normal}
+.tm-service-card h3,.tm-contact .tm-section-heading h2,.tm-contact-lead,.df-concerns .df-heading-title h2,.df-contact-message,.ct-examples .ct-section-heading h2{text-align:center}
+.tm-service-card p,.ct-hero-detail,.ct-form-heading>p:last-child,.ct-phone-card h2{text-align:left}
+
+/* Requested copy alignment and the policy-to-form return target. */
+.tm-contact-proposal{display:block;text-align:left}
+.tm-contact-grid article:last-child h3,.df-contact-grid article:last-child h3{width:100%;text-align:center}
+#contact-consent{scroll-margin-top:90px}
+.legal-return{display:flex;justify-content:center;margin-top:28px}
+
+.tm-contact-grid article:last-child p,.df-contact-grid article:last-child p,.ct-examples .ct-section-heading h2{text-align:left}
+
+/* Keep meaningful word groups intact when they fit, and wrap inside them if needed. */
+.copy-tail{display:inline;white-space:normal;vertical-align:baseline}
+.df-product-tagline strong .copy-tail{font:inherit}
+.tm-home p,.df-page p,.ct-page p,.legal-content p{text-wrap:pretty}
+.legal-content .copy-nowrap{display:inline;white-space:normal}
+@media(max-width:700px){.ct-phone-button{padding-inline:12px;column-gap:8px}}
+
+.ct-promise-card li>span{min-width:0}
+
+/* Body copy uses natural wrapping; explicit breaks occur only after full stops. */
+.df-plus-lead{display:block}
+.df-plus-lead strong{white-space:normal}
+.df-hero-nowrap{white-space:normal}
+.tm-home p,.df-page p,.ct-page p,.legal-content p{text-wrap:wrap}
+
+
+/* Preserve existing heading groupings; the sentence-only rule applies to body copy. */
+:is(h1,h2,h3) .copy-tail,.df-product-tagline .copy-tail{display:inline-block;max-width:100%;white-space:normal}
+.df-hero-nowrap{white-space:nowrap}
+@media(max-width:700px){.df-hero-nowrap{white-space:normal}}
+
+
+/* Explicit CONTACT exception: explanation only; section heading stays centered. */
+.tm-contact-lead{text-align:left}
