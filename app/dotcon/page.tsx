@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import { SentenceText } from '@/components/sentence-text';
 import { productionSiteUrl, siteConfig } from '../site-config';
 
-export const metadata: Metadata = { title: 'DOTCON施工', description: '透水・貯留・浸透を一体にした次世代舗装システムDOTCONをご紹介します。', alternates: productionSiteUrl ? { canonical: '/dotcon' } : undefined, openGraph: { title: 'DOTCON施工｜富正', description: '雨の日の水たまりを抑える外構へ。', images: ['/og.png'] } };
+export const metadata: Metadata = {
+  title: '和歌山のDOTCON施工・透水性舗装',
+  description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。',
+  alternates: productionSiteUrl ? { canonical: '/dotcon' } : undefined,
+  openGraph: { title: '和歌山のDOTCON施工・透水性舗装｜富正', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', url: '/dotcon', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '和歌山のDOTCON施工・透水性舗装｜富正', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', images: ['/og.png'] },
+};
 
 const concerns = [
   ['/assets/tomimasa/dotcon-final-concern-rain-opt.webp', '雨の日に水たまりができる'], ['/assets/tomimasa/optimized-v2/parking-concern-840.webp', '駐車場がぬかるむ'], ['/assets/tomimasa/dotcon-final-concern-slope-opt.webp', '勾配設計が大変'], ['/assets/tomimasa/dotcon-final-concern-cost-opt.webp', '排水設備にコストがかかる'],

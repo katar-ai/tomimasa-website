@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: 'プライバシーポリシー',
   description: '富正の個人情報の取り扱いについてご案内します。',
   alternates: productionSiteUrl ? { canonical: '/privacy' } : undefined,
+  openGraph: { title: 'プライバシーポリシー｜富正', description: '富正の個人情報の取り扱いについてご案内します。', url: '/privacy', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: 'プライバシーポリシー｜富正', description: '富正の個人情報の取り扱いについてご案内します。', images: ['/og.png'] },
 };
 
 export default function PrivacyPage() {

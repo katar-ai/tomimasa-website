@@ -5,9 +5,23 @@ import { productionSiteUrl, siteConfig, workImages } from './site-config';
 
 export const metadata: Metadata = {
   verification: { google: '-xs4ekfskSoYbUbVT4-ZGuAr9IngXuAVobQ2JcAtw7Y' },
-  title: '左官・外構工事ひとすじ35年',
-  description: '和歌山市の富正。左官工事、外構・エクステリア工事、DOTCON施工を職人本人が丁寧に対応します。',
+  title: '和歌山市の左官・外構工事',
+  description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。',
   alternates: productionSiteUrl ? { canonical: '/' } : undefined,
+  openGraph: { title: '和歌山市の左官・外構工事｜富正', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', url: '/', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '和歌山市の左官・外構工事｜富正', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', images: ['/og.png'] },
+};
+
+const businessStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': siteConfig.siteUrl + '/#business',
+  name: siteConfig.businessName,
+  url: siteConfig.siteUrl + '/',
+  telephone: siteConfig.phoneDisplay,
+  image: new URL(siteConfig.images.hero, siteConfig.siteUrl).href,
+  address: { '@type': 'PostalAddress', postalCode: '640-8303', addressRegion: '和歌山県', addressLocality: '和歌山市', streetAddress: '鳴神184-23', addressCountry: 'JP' },
+  areaServed: siteConfig.serviceArea,
 };
 
 const services = [
@@ -18,6 +32,7 @@ const services = [
 
 export default function HomePage() {
   return <main className="tm-home">
+    {productionSiteUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessStructuredData).replace(/</g, '\\u003c') }} />}
     <section className="tm-hero" id="top">
       <img src={siteConfig.images.hero} srcSet="/assets/tomimasa/optimized-v2/home-hero-480.webp 480w, /assets/tomimasa/optimized-v2/home-hero-768.webp 768w, /assets/tomimasa/hero-2-mobile.webp 960w, /assets/tomimasa/optimized-v2/home-hero-1440.webp 1440w, /assets/tomimasa/hero-2-opt.webp 1774w" sizes="100vw" width="1774" height="887" alt="職人が鏝で塗り壁を仕上げる様子" fetchPriority="high" />
       <div className="tm-hero-overlay" />
