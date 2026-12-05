@@ -5,11 +5,11 @@ import { productionSiteUrl, siteConfig, workImages } from './site-config';
 
 export const metadata: Metadata = {
   verification: { google: '-xs4ekfskSoYbUbVT4-ZGuAr9IngXuAVobQ2JcAtw7Y' },
-  title: '和歌山市の左官・外構工事',
+  title: { absolute: '富正｜和歌山の左官・外構工事・DOTCON施工' },
   description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。',
   alternates: productionSiteUrl ? { canonical: '/' } : undefined,
-  openGraph: { title: '和歌山市の左官・外構工事｜富正', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', url: '/', images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', title: '和歌山市の左官・外構工事｜富正', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', images: ['/og.png'] },
+  openGraph: { title: '富正｜和歌山の左官・外構工事・DOTCON施工', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', url: '/', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '富正｜和歌山の左官・外構工事・DOTCON施工', description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。', images: ['/og.png'] },
 };
 
 const businessStructuredData = {

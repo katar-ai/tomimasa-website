@@ -3,11 +3,11 @@ import { SentenceText } from '@/components/sentence-text';
 import { productionSiteUrl, siteConfig } from '../site-config';
 
 export const metadata: Metadata = {
-  title: 'プライバシーポリシー',
+  title: { absolute: '富正｜プライバシーポリシー' },
   description: '富正の個人情報の取り扱いについてご案内します。',
   alternates: productionSiteUrl ? { canonical: '/privacy' } : undefined,
-  openGraph: { title: 'プライバシーポリシー｜富正', description: '富正の個人情報の取り扱いについてご案内します。', url: '/privacy', images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', title: 'プライバシーポリシー｜富正', description: '富正の個人情報の取り扱いについてご案内します。', images: ['/og.png'] },
+  openGraph: { title: '富正｜プライバシーポリシー', description: '富正の個人情報の取り扱いについてご案内します。', url: '/privacy', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '富正｜プライバシーポリシー', description: '富正の個人情報の取り扱いについてご案内します。', images: ['/og.png'] },
 };
 
 export default function PrivacyPage() {

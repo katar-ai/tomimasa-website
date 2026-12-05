@@ -3,11 +3,11 @@ import { SentenceText } from '@/components/sentence-text';
 import { productionSiteUrl, siteConfig } from '../site-config';
 
 export const metadata: Metadata = {
-  title: '和歌山のDOTCON施工・透水性舗装',
+  title: { absolute: '富正｜和歌山のDOTCON施工・透水性舗装' },
   description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。',
   alternates: productionSiteUrl ? { canonical: '/dotcon' } : undefined,
-  openGraph: { title: '和歌山のDOTCON施工・透水性舗装｜富正', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', url: '/dotcon', images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', title: '和歌山のDOTCON施工・透水性舗装｜富正', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', images: ['/og.png'] },
+  openGraph: { title: '富正｜和歌山のDOTCON施工・透水性舗装', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', url: '/dotcon', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '富正｜和歌山のDOTCON施工・透水性舗装', description: '和歌山市を拠点とする富正のDOTCON施工。透水性コンクリート舗装DotconとDotcon＋の特徴や施工例をご紹介します。駐車場・外構の施工をご相談ください。', images: ['/og.png'] },
 };
 
 const concerns = [

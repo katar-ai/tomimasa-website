@@ -5,11 +5,11 @@ import { ContactForm } from './contact-form';
 import { productionSiteUrl, siteConfig } from '../site-config';
 
 export const metadata: Metadata = {
-  title: 'お問い合わせ・施工のご相談',
+  title: { absolute: '富正｜お問い合わせ・施工のご相談' },
   description: '和歌山市の富正への左官工事・外構工事・DOTCON施工のご相談・お見積もりはこちら。お問い合わせフォームまたはお電話で承ります。',
   alternates: productionSiteUrl ? { canonical: '/contact' } : undefined,
-  openGraph: { title: 'お問い合わせ・施工のご相談｜富正', description: '和歌山市の富正への左官工事・外構工事・DOTCON施工のご相談・お見積もりはこちら。お問い合わせフォームまたはお電話で承ります。', url: '/contact', images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', title: 'お問い合わせ・施工のご相談｜富正', description: '和歌山市の富正への左官工事・外構工事・DOTCON施工のご相談・お見積もりはこちら。お問い合わせフォームまたはお電話で承ります。', images: ['/og.png'] },
+  openGraph: { title: '富正｜お問い合わせ・施工のご相談', description: '和歌山市の富正への左官工事・外構工事・DOTCON施工のご相談・お見積もりはこちら。お問い合わせフォームまたはお電話で承ります。', url: '/contact', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: '富正｜お問い合わせ・施工のご相談', description: '和歌山市の富正への左官工事・外構工事・DOTCON施工のご相談・お見積もりはこちら。お問い合わせフォームまたはお電話で承ります。', images: ['/og.png'] },
 };
 
 const examples = [
