@@ -4,7 +4,7 @@ import { Camera } from 'lucide-react';
 import { productionSiteUrl, siteConfig, workImages } from './site-config';
 
 export const metadata: Metadata = {
-  verification: { google: '-xs4ekfskSoYbUbVT4-ZGuAr9IngXuAVobQ2JcAtw7Y' },
+  verification: { google: '-xs4ekfskSoYbUbVT4-ZGuAr9IngXuAVobQ2JcAtw7Y', other: { 'msvalidate.01': '7C2BBD15DF0A647754E2BD0B017CD1CD' } },
   title: { absolute: '富正｜和歌山の左官・外構工事・DOTCON施工' },
   description: '和歌山県和歌山市を拠点に、左官工事・外構工事・DOTCON施工を手がける富正。施工のご相談・お見積もりを承ります。',
   alternates: productionSiteUrl ? { canonical: '/' } : undefined,
